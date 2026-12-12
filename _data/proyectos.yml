@@ -31,7 +31,7 @@
   subtitulo: Un agente de IA que mezcla en REAPER
   fecha: 2026
   descripcion: >-
-    Servidor MCP con 48 herramientas para que Claude Code, OpenCode o Antigravity controlen el DAW REAPER:
+    Servidor MCP para que Claude Code, OpenCode o Antigravity controlen el DAW REAPER:
     pistas, plugins, MIDI, automatización y análisis del audio (LUFS, espectro, imagen estéreo).
     Trae una skill que le enseña al agente a mezclar con método y qué plugins gratis usar.
   etiquetas: [Python, MCP, Lua, NumPy, DSP]
