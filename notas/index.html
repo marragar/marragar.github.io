@@ -1,0 +1,17 @@
+---
+layout: base
+title: Notas
+description: Notas cortas sobre los proyectos de Marco Ramos García - cómo están hechos y qué he aprendido.
+---
+<section class="articulo" aria-labelledby="notas-titulo">
+  <header class="articulo__cabeza">
+    <p class="comando" aria-hidden="true"><span class="ps">~$</span><span class="cmd">ls ~/notas</span></p>
+    <h1 id="notas-titulo">Notas</h1>
+    <p class="articulo__entradilla">Cómo están hechos mis proyectos, qué salió mal y qué he aprendido por el camino.</p>
+  </header>
+  {% if site.posts.size > 0 %}
+    {% include lista-notas.html notas=site.posts %}
+  {% else %}
+    <p class="vacio">Todavía no hay ninguna. La primera está en camino.</p>
+  {% endif %}
+</section>

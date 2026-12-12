@@ -1,0 +1,28 @@
+{% assign p = include.p %}
+{% assign url_imagen = p.enlaces[0].url %}
+<article class="proyecto">
+  <div class="proyecto__barra" aria-hidden="true">
+    <span>~/proyectos/</span><span class="ruta">{{ p.titulo | slugify: "latin" }}</span>
+    <span class="fecha">{{ p.fecha }}</span>
+  </div>
+  <div class="proyecto__cuerpo">
+    <h3><span class="num">{{ include.n | prepend: '0' | slice: -2, 2 }}</span>{{ p.titulo }}</h3>
+    <p class="proyecto__subtitulo">{{ p.subtitulo }}</p>
+    {% if p.premio %}<p class="premio">{{ p.premio }}</p>{% endif %}
+    <div class="proyecto__texto">{{ p.descripcion | markdownify }}</div>
+    {% if p.nota %}<p class="proyecto__nota">{{ p.nota }}</p>{% endif %}
+    <ul class="etiquetas" aria-label="Tecnologías">
+      {% for e in p.etiquetas %}<li>{{ e | downcase }}</li>{% endfor %}
+    </ul>
+    <p class="enlaces">
+      {% for l in p.enlaces %}<a href="{{ l.url }}">{{ l.texto | downcase }}</a>{% endfor %}
+    </p>
+  </div>
+  <a class="proyecto__imagen" href="{{ url_imagen }}" tabindex="-1" aria-hidden="true" style="--fondo-imagen: {{ p.color | default: 'var(--panel-alto)' }}">
+    {% if p.portada %}
+      {% include portadas/{{ p.portada }} %}
+    {% elsif p.imagen %}
+      <img src="{{ '/assets/img/' | append: p.imagen | relative_url }}" width="1200" height="630" alt="{{ p.alt }}" loading="lazy" decoding="async">
+    {% endif %}
+  </a>
+</article>

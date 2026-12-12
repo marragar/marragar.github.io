@@ -1,0 +1,15 @@
+{% assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," %}
+<ul class="notas-lista">
+  {% for nota in include.notas %}
+  {% assign m = nota.date | date: "%-m" | minus: 1 %}
+  <li>
+    <a href="{{ nota.url | relative_url }}">
+      <time datetime="{{ nota.date | date_to_xmlschema }}">{{ nota.date | date: "%-d" }} {{ meses[m] }} {{ nota.date | date: "%Y" }}</time>
+      <div>
+        <strong>{{ nota.title }}</strong>
+        {% if nota.description %}<span>{{ nota.description }}</span>{% endif %}
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

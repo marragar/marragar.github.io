@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e0c">
+  <link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-bold.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/estilos.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  {% seo %}
+  {% feed_meta %}
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="envoltura">
+    <header class="cabecera">
+      <a class="cabecera__nombre" href="{{ '/' | relative_url }}" aria-label="Marco Ramos García, inicio"><span class="prompt-usuario">marco@marragar</span>:~$</a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="{{ '/#proyectos' | relative_url }}">proyectos</a></li>
+          <li><a href="{{ '/notas/' | relative_url }}"{% if page.url contains '/notas/' %} aria-current="page"{% endif %}>notas</a></li>
+          <li><a href="{{ '/#sobre-mi' | relative_url }}">sobre-mí</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="contenido">
+      {{ content }}
+    </main>
+    <footer class="pie" id="contacto">
+      <p class="comando" aria-hidden="true"><span class="ps">~$</span><span class="cmd">contacto --abrir</span></p>
+      <p class="pie__llamada">¿Hablamos? Escríbeme por LinkedIn.</p>
+      <ul class="pie__enlaces">
+        <li><a href="{{ site.linkedin }}" rel="me">LinkedIn</a></li>
+        <li><a href="{{ site.github }}" rel="me">GitHub</a></li>
+      </ul>
+      <div class="pie__legal">
+        <span>© {{ site.time | date: '%Y' }} Marco Ramos García</span>
+        <span>exit 0</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

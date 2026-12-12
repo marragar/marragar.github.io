@@ -1,0 +1,44 @@
+title: Marco Ramos García
+tagline: Machine learning, datos y agentes de IA
+description: Proyectos de machine learning, datos y agentes de IA. Estudiante de Ingeniería Informática en la Universidad de León.
+url: https://marragar.github.io
+baseurl: ""
+lang: es_ES
+locale: es_ES
+author: Marco Ramos García
+
+github: https://github.com/marragar
+linkedin: https://www.linkedin.com/in/marco-ramos-garcia-ab4b80398
+
+social:
+  name: Marco Ramos García
+  links:
+    - https://github.com/marragar
+    - https://www.linkedin.com/in/marco-ramos-garcia-ab4b80398
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+permalink: /notas/:title/
+feed:
+  path: notas/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: nota
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

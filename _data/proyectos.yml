@@ -1,0 +1,95 @@
+# Proyectos de la portada, en el orden en que aparecen.
+# Para añadir uno, copia un bloque y cambia los datos. Campos:
+#   titulo, subtitulo, fecha (año): obligatorios
+#   descripcion: uno o dos párrafos cortos (Markdown)
+#   premio: opcional, se muestra destacado
+#   nota: opcional, una línea pequeña (autoría, estado...)
+#   etiquetas: tecnologías
+#   enlaces: lista de { texto, url }. El primero se resalta
+#   imagen: ruta en assets/img (1200x630 queda bien) y alt, el texto alternativo
+#   portada: alternativa a imagen; nombre de un include de _includes/portadas/
+#   color: color de fondo del hueco de la imagen, para que no se vea vacío mientras carga
+
+- titulo: AnomalIA
+  subtitulo: Detección de anomalías en piezas industriales
+  fecha: 2025
+  premio: Ganador del reto Antolin-FACYL 2025
+  descripcion: >-
+    Decide si una pieza es normal o defectuosa y marca el defecto con un mapa de calor.
+    Para entrenar solo había 400 imágenes, y en la prueba final fue el único proyecto que acertó las 10 piezas nuevas.
+  nota: Proyecto en grupo. Mi parte fueron los modelos, la alineación de las piezas y la combinación de las predicciones.
+  etiquetas: [Python, TensorFlow, PyTorch, PatchCore, OpenCV]
+  enlaces:
+    - texto: Probar la demo
+      url: https://marragar.github.io/ProyectoDeteccionAnomalias/
+    - texto: Código
+      url: https://github.com/marragar/ProyectoDeteccionAnomalias
+  portada: anomalia.html
+  color: "#16181d"
+
+- titulo: ReaperMCP
+  subtitulo: Un agente de IA que mezcla en REAPER
+  fecha: 2026
+  descripcion: >-
+    Servidor MCP con 48 herramientas para que Claude Code, OpenCode o Antigravity controlen el DAW REAPER:
+    pistas, plugins, MIDI, automatización y análisis del audio (LUFS, espectro, imagen estéreo).
+    Trae una skill que le enseña al agente a mezclar con método y qué plugins gratis usar.
+  etiquetas: [Python, MCP, Lua, NumPy, DSP]
+  enlaces:
+    - texto: Código
+      url: https://github.com/marragar/ReaperMCP
+  portada: reaper.html
+  color: "#1c1f1a"
+
+- titulo: ¿Financiación justa?
+  subtitulo: Ayudas a la investigación en Castilla y León
+  fecha: 2026
+  descripcion: >-
+    De los PDF del boletín oficial a un análisis estadístico: diez convocatorias, de 2010 a 2026,
+    y qué pesa en que una solicitud se acepte: el sexo de quien la pide, su rama o su universidad.
+  nota: Hecho durante una residencia en un grupo de investigación.
+  etiquetas: [Python, pdfplumber, MongoDB, SciPy, statsmodels]
+  enlaces:
+    - texto: Leer el trabajo
+      url: https://marragar.github.io/TrabajoInvestigacionCienciaDatos/
+    - texto: Código
+      url: https://github.com/marragar/TrabajoInvestigacionCienciaDatos
+  imagen: financiacion-justa.webp
+  alt: Título del trabajo junto a una hoja de listado con las solicitudes
+  color: "#12382f"
+
+- titulo: Tres máquinas que miran imágenes
+  subtitulo: Algoritmo genético, red de Hopfield y YOLOv8
+  fecha: 2026
+  descripcion: >-
+    Un algoritmo genético que reconstruye una imagen con mosaicos, una red de Hopfield que recuerda dibujos
+    y un YOLOv8 que reconoce siete emociones en caras. Las tres funcionan en el navegador, y la cámara no sale de tu ordenador.
+  nota: Prácticas del grado. El mosaico genético fue en grupo.
+  etiquetas: [NumPy, DEAP, YOLOv8, ONNX, JavaScript]
+  enlaces:
+    - texto: Probarlas
+      url: https://marragar.github.io/ia-con-imagenes/
+    - texto: Código
+      url: https://github.com/marragar/ia-con-imagenes
+  imagen: ia-con-imagenes.webp
+  alt: Mosaico de la Mona Lisa hecho por el algoritmo genético
+  color: "#ffcb66"
+
+- titulo: Verbena
+  subtitulo: Contratar orquesta para las fiestas
+  fecha: 2026
+  descripcion: >-
+    Una web para que ayuntamientos y comisiones de fiestas contraten orquesta: buscan por fecha, firman el contrato
+    y la web lleva los pagos y las facturas electrónicas. Es mi primer proyecto hecho entero con agentes y
+    spec-driven development: 33 especificaciones y más de 3.000 tests.
+  etiquetas: [React, TypeScript, Express, PostgreSQL, Docker]
+  enlaces:
+    - texto: Ver la portada
+      url: https://marragar.github.io/verbena/
+    - texto: Probar la demo
+      url: https://verbena-demo.onrender.com/entrar
+    - texto: Código
+      url: https://github.com/marragar/verbena
+  imagen: verbena.webp
+  alt: Escenario de verbena de noche, con guirnaldas
+  color: "#2a2347"

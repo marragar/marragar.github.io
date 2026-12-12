@@ -1,0 +1,16 @@
+---
+layout: base
+---
+{% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}
+{% assign m = page.date | date: "%-m" | minus: 1 %}
+<article class="articulo">
+  <header class="articulo__cabeza">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} de {{ meses[m] }} de {{ page.date | date: "%Y" }}</time>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="articulo__entradilla">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="prosa">
+    {{ content }}
+  </div>
+  <a class="volver" href="{{ '/notas/' | relative_url }}">notas</a>
+</article>

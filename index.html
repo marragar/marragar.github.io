@@ -1,0 +1,49 @@
+---
+layout: base
+title: Marco Ramos García
+description: Proyectos de machine learning, datos y agentes de IA. Estudiante de último año de Ingeniería Informática en la Universidad de León.
+---
+<section class="intro" aria-labelledby="intro-titulo">
+  <p class="comando" aria-hidden="true"><span class="ps">~$</span><span class="cmd">whoami</span></p>
+  <h1 id="intro-titulo">Construyo cosas con <span class="verde">machine learning</span>, datos y agentes de IA<span class="cursor" aria-hidden="true"></span></h1>
+  <p class="intro__texto">Soy <b>Marco Ramos García</b>, estudiante de último año de Ingeniería Informática en la Universidad de León. Aquí voy subiendo lo que hago, casi siempre con una demo que se puede probar en el navegador.</p>
+  <dl class="intro__datos">
+    <dt>estudios</dt><dd>Grado en Ingeniería Informática · Universidad de León</dd>
+    <dt>intereses</dt><dd>machine learning · ciencia de datos · LLM y agentes · desarrollo de software</dd>
+    <dt>contacto</dt><dd><a href="{{ site.linkedin }}">linkedin</a> · <a href="{{ site.github }}">github</a></dd>
+  </dl>
+</section>
+
+<section class="seccion" id="proyectos" aria-labelledby="proyectos-titulo">
+  <h2 class="comando" id="proyectos-titulo" aria-label="Proyectos"><span class="ps">~$</span><span class="cmd">ls ~/proyectos</span><span class="extra"><a href="{{ site.github }}">todo en github ↗</a></span></h2>
+  <div class="proyectos">
+    {% for p in site.data.proyectos %}
+      {% include proyecto.html p=p n=forloop.index %}
+    {% endfor %}
+  </div>
+</section>
+
+{% if site.posts.size > 0 %}
+<section class="seccion" id="notas" aria-labelledby="notas-titulo">
+  <h2 class="comando" id="notas-titulo" aria-label="Notas"><span class="ps">~$</span><span class="cmd">tail -n 3 ~/notas</span><span class="extra"><a href="{{ '/notas/' | relative_url }}">todas las notas</a></span></h2>
+  {% assign recientes = site.posts | slice: 0, 3 %}
+  {% include lista-notas.html notas=recientes %}
+</section>
+{% endif %}
+
+<section class="seccion" id="sobre-mi" aria-labelledby="sobre-titulo">
+  <h2 class="comando" id="sobre-titulo" aria-label="Sobre mí"><span class="ps">~$</span><span class="cmd">cat sobre-mi.txt</span></h2>
+  <div class="sobre">
+    <div class="sobre__texto">
+      <p>Estoy terminando el Grado en Ingeniería Informática en la Universidad de León. Me interesa sobre todo el machine learning, la ciencia de datos y el análisis estadístico aplicado, y cada vez más los sistemas basados en LLM y los agentes.</p>
+      <p>Me gusta entender las cosas por dentro: he implementado redes neuronales y algoritmos genéticos desde cero antes de usar las librerías que lo hacen por mí. Y cuando puedo, lo junto con el audio y la música.</p>
+    </div>
+    <dl class="sobre__stack">
+      <div><dt>lenguajes</dt><dd>Python, Java, C, JavaScript y TypeScript, SQL</dd></div>
+      <div><dt>ml-y-datos</dt><dd>PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, SciPy, statsmodels, OpenCV</dd></div>
+      <div><dt>llm-y-agentes</dt><dd>MCP, RAG, embeddings, Ollama, spec-driven development</dd></div>
+      <div><dt>bases-de-datos</dt><dd>PostgreSQL, MongoDB, Neo4j, ChromaDB, MySQL, Oracle</dd></div>
+      <div><dt>herramientas</dt><dd>Claude Code, Antigravity, Docker, Git, Linux</dd></div>
+    </dl>
+  </div>
+</section>
