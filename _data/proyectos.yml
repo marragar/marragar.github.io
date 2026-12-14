@@ -16,7 +16,7 @@
   premio: Ganador del reto Antolin-FACYL 2025
   descripcion: >-
     Decide si una pieza es normal o defectuosa y marca el defecto con un mapa de calor.
-    Para entrenar solo había 400 imágenes, y en la prueba final fue el único proyecto que acertó las 10 piezas nuevas.
+    Para entrenar solo había 424 imágenes (120 con defecto), y en la prueba final fue el único proyecto que acertó las 10 piezas nuevas.
   nota: Proyecto en grupo. Mi parte fueron los modelos, la alineación de las piezas y la combinación de las predicciones.
   etiquetas: [Python, TensorFlow, PyTorch, PatchCore, OpenCV]
   enlaces:
