@@ -34,10 +34,11 @@
     Servidor MCP para que Claude Code, OpenCode o Antigravity controlen el DAW REAPER:
     pistas, plugins, MIDI, automatización y análisis del audio (LUFS, espectro, imagen estéreo).
     Trae una skill que le enseña al agente a mezclar con método y qué plugins gratis usar.
+  nota: El código es privado. En la demo puedes oír la misma canción sin mezclar y mezclada.
   etiquetas: [Python, MCP, Lua, NumPy, DSP]
   enlaces:
-    - texto: Código
-      url: https://github.com/marragar/ReaperMCP
+    - texto: Escuchar la demo
+      url: /mezcla-ia/
   portada: reaper.html
   color: "#1c1f1a"
 

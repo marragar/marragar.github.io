@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Escucha la misma canción sin mezclar, mezclada por un agente de IA y mezclada por una persona, al mismo volumen.">
+<link rel="canonical" href="https://marragar.github.io/mezcla-ia/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://marragar.github.io/mezcla-ia/">
+<meta property="og:title" content="Le di a una IA una canción sin mezclar"><meta property="og:description" content="Escucha la misma canción sin mezclar, mezclada por un agente de IA y mezclada por una persona, al mismo volumen.">
+<meta property="og:image" content="https://marragar.github.io/mezcla-ia/portada.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<script data-goatcounter="https://marragar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta name="theme-color" content="#0b0e0c">
+<title>Una IA mezcla una canción · Marco Ramos García</title>
+<style>
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("/assets/fonts/jetbrains-mono-regular.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url("/assets/fonts/jetbrains-mono-bold.woff2") format("woff2")}
+:root{color-scheme:dark;--fondo:#0b0e0c;--panel:#101511;--linea:#2c3a30;--texto:#c5cec6;--tenue:#8a988f;--verde:#5fd38d;--ambar:#e6b450}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(95,211,141,.06),transparent 70%),var(--fondo);color:var(--texto);font:400 .95rem/1.7 "JetBrains Mono",ui-monospace,monospace}
+main{width:min(100% - 2rem,52rem);margin:auto;padding:clamp(2rem,7vw,4.5rem) 0}
+h1{margin:0 0 1rem;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.2;color:#eef3ef;text-wrap:balance}
+h2{font-size:1rem;margin:3rem 0 .8rem;color:#eef3ef}h2::before{content:"~$ ";color:var(--verde)}
+p{margin:0 0 1rem}a{color:var(--verde)}.tenue{color:var(--tenue);font-size:.85rem}
+.rep{margin-top:2rem;padding:clamp(1rem,3vw,1.6rem);background:var(--panel);border:1px solid var(--linea)}
+.fila{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;color:var(--texto);background:transparent;border:1px solid var(--linea);padding:.55rem .9rem;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--verde)}button:focus-visible,input:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+button:disabled{opacity:.45;cursor:wait}
+.version button{flex:1 1 9rem;padding:.9rem}
+button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#07120b;font-weight:700}
+.frag button[aria-pressed=true]{background:transparent;color:var(--verde)}
+canvas{display:block;width:100%;height:96px;margin:1rem 0 .2rem}
+input[type=range]{width:100%;margin:0;accent-color:var(--verde);height:28px}
+.controles{display:flex;align-items:center;gap:1rem;margin:.4rem 0 1.2rem}#play{min-width:8.5rem}
+@media(max-width:30rem){.version button{flex-basis:100%}}
+#estado{min-height:1.7em;margin:.8rem 0 0}#estado:empty{display:none}
+</style>
+</head>
+<body><main>
+<p><a href="/">marco@marragar:~$</a></p>
+<h1>Le di a una IA una canción sin mezclar. Esto es lo que hizo.</h1>
+<p>Dale a reproducir y cambia de versión mientras suena. Las tres van al mismo volumen: lo que suena más fuerte siempre parece mejor, y aquí no vale esa trampa.</p>
+<section class="rep" aria-label="Reproductor">
+  <div class="fila frag" role="group" aria-label="Fragmento">
+    <button data-f="estrofa">Estrofa</button><button data-f="estribillo">Estribillo</button><button data-f="final">Final</button>
+  </div>
+  <canvas id="onda" aria-hidden="true"></canvas>
+  <input id="pos" type="range" min="0" max="1000" value="0" aria-label="Posición">
+  <div class="controles"><button id="play" disabled>Cargando…</button><span id="tiempo" class="tenue">0:00 / 0:00</span></div>
+  <div class="fila version" role="group" aria-label="Versión">
+    <button data-v="bruto">Sin mezclar</button><button data-v="agy">Mezcla de la IA</button><button data-v="humano">Mezcla humana</button>
+  </div>
+  <p id="estado" class="tenue" role="status"></p>
+</section>
+<h2>Qué estás oyendo</h2>
+<p><strong>Sin mezclar:</strong> las 25 pistas tal como se grabaron, sumadas sin tocar los niveles ni añadir efectos.</p>
+<p><strong>Mezcla de la IA:</strong> un agente (Antigravity) manejando REAPER él solo durante unos 40 minutos. Ajustó volúmenes, ecualización, compresión, reverb y automatización. No cambió la interpretación, no añadió instrumentos y no abrió ninguna otra mezcla de la canción.</p>
+<p><strong>Mezcla humana:</strong> una de las ocho mezclas hechas por personas que se publicaron junto a las pistas.</p>
+<h2>Cómo oye una IA</h2>
+<p>No oye. He montado un puente entre el agente y REAPER, con herramientas que miden qué instrumento tapa a la voz, dónde se acumulan los graves o cuánta reverb hay. El agente mide, decide, mueve un control y vuelve a medir.</p>
+<h2>Créditos</h2>
+<p class="tenue">«Lead Me», de The DoneFors. Pistas y mezcla humana: <a href="https://archive.org/details/LeadMe_201402">Internet Archive</a>, con licencia <a href="https://creativecommons.org/licenses/by/3.0/deed.es">CC BY 3.0</a>. Cambios: mezcla nueva a partir de las pistas originales, fragmentos recortados y volumen igualado a −20 LUFS. El grupo no ha participado en este proyecto ni lo respalda.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],V=["bruto","agy","humano"];
+let ctx,bufs={},srcs=null,gains={},frag="estribillo",ver="bruto",pos=0,t0=0,sonando=false,carga=0;
+const C=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
+const dur=()=>bufs[ver]?bufs[ver].duration:0, ahora=()=>sonando?Math.min(ctx.currentTime-t0,dur()):pos;
+const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+function parar(){if(srcs){srcs.forEach(s=>{s.onended=null;s.stop()});srcs=null}sonando=false}
+async function tocar(){const id=carga;await C().resume();if(id!==carga||!bufs[ver])return;parar();if(pos>=dur()-.05)pos=0;
+  const cuando=ctx.currentTime+.03;srcs=V.map(v=>{const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=bufs[v];g.gain.value=v===ver?1:0;s.connect(g).connect(ctx.destination);gains[v]=g;s.start(cuando,pos);return s});
+  srcs[0].onended=()=>{parar();pos=0;pinta()};t0=cuando-pos;sonando=true;pinta();bucle()}
+function pausa(){pos=ahora();parar();pinta()}
+function elige(v){ver=v;if(sonando)V.forEach(k=>{const g=gains[k].gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(k===v?1:0,t,.008)});onda();pinta()}
+async function cargar(f){const id=++carga;parar();pos=0;frag=f;bufs={};$("#play").disabled=true;$("#play").textContent="Cargando…";$("#estado").textContent="";pinta();
+  try{const r=await Promise.all(V.map(async v=>{const q=await fetch(`audio/${f}-${v}.mp3`);if(!q.ok)throw Error(q.status);return C().decodeAudioData(await q.arrayBuffer())}));
+    if(id!==carga)return;V.forEach((v,i)=>bufs[v]=r[i]);$("#play").disabled=false;onda();pinta()}
+  catch(e){if(id===carga){$("#play").textContent="Error";$("#estado").textContent="No se ha podido cargar el audio. Recarga la página."}}}
+let picos=[];
+function onda(){const b=bufs[ver];if(!b)return;const d=b.getChannelData(0),n=160,p=Math.floor(d.length/n);picos=Array.from({length:n},(_,i)=>{let s=0;for(let j=i*p;j<(i+1)*p;j+=8)s+=d[j]*d[j];return Math.sqrt(s/(p/8))})}
+function pinta(){$$("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===ver));$$("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===frag));
+  if(!$("#play").disabled)$("#play").textContent=sonando?"Pausa":"Reproducir";const a=Math.max(0,ahora()),d=dur();$("#tiempo").textContent=mmss(a)+" / "+mmss(d);$("#pos").value=d?a/d*1000:0;
+  const c=$("#onda"),r=devicePixelRatio||1,w=c.clientWidth*r,h=c.clientHeight*r;if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext("2d");x.clearRect(0,0,w,h);
+  if(bufs[ver])picos.forEach((p,i)=>{const al=Math.max(2,Math.min(1,p*4.5)*h),an=w/picos.length;x.fillStyle=i/picos.length<a/d?"#5fd38d":"#2f6b48";x.fillRect(i*an,(h-al)/2,an*.65,al)})}
+function bucle(){if(sonando){pinta();requestAnimationFrame(bucle)}}
+$("#play").onclick=()=>sonando?pausa():tocar();
+$("#pos").oninput=e=>{const s=sonando;parar();pos=e.target.value/1000*dur();s?tocar():pinta()};
+$$("[data-v]").forEach(b=>b.onclick=()=>elige(b.dataset.v));$$("[data-f]").forEach(b=>b.onclick=()=>cargar(b.dataset.f));
+addEventListener("resize",pinta);cargar(frag);
+</script>
+</body></html>
